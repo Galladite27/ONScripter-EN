@@ -1638,7 +1638,7 @@ int ScriptHandler::readScript( DirPaths &path )
         const char *filename = "";
 
         // UTF-8 scripts:
-        else if ((fp = fopen(curpath, "0.utf", "rb")) != NULL){
+        if ((fp = fopen(curpath, "0.utf", "rb")) != NULL){
             encrypt_mode = 0;
             filename = "0.utf";
             file_extension = ".utf";
@@ -1672,7 +1672,7 @@ int ScriptHandler::readScript( DirPaths &path )
         }
 		
         // SHIFT-JIS scripts:
-        if ((fp = fopen(curpath, "0.txt", "rb")) != NULL){
+        else if ((fp = fopen(curpath, "0.txt", "rb")) != NULL){
             encrypt_mode = 0;
             filename = "0.txt";
             file_extension = ".txt";
