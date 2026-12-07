@@ -1636,18 +1636,6 @@ int ScriptHandler::readScript( DirPaths &path )
     while ((fp == NULL) && (n<archive_path->get_num_paths())) {
         const char *curpath = archive_path->get_path(n);
         const char *filename = "";
-        
-        // SHIFT-JIS scripts:
-        if ((fp = fopen(curpath, "0.txt", "rb")) != NULL){
-            encrypt_mode = 0;
-            filename = "0.txt";
-            file_extension = ".txt";
-        }
-        else if ((fp = fopen(curpath, "00.txt", "rb")) != NULL){
-            encrypt_mode = 0;
-            filename = "00.txt";
-            file_extension = ".txt";
-        }
 
         // UTF-8 scripts:
         else if ((fp = fopen(curpath, "0.utf", "rb")) != NULL){
@@ -1682,7 +1670,28 @@ int ScriptHandler::readScript( DirPaths &path )
             enc.setEncoding(Encoding::CODE_UTF8);
             printf("00.utf.txt detected; entering UTF-8 mode\n");
         }
+		
+        // SHIFT-JIS scripts:
+        if ((fp = fopen(curpath, "0.txt", "rb")) != NULL){
+            encrypt_mode = 0;
+            filename = "0.txt";
+            file_extension = ".txt";
+        }
+        else if ((fp = fopen(curpath, "00.txt", "rb")) != NULL){
+            encrypt_mode = 0;
+            filename = "00.txt";
+            file_extension = ".txt";
+        }
 
+        // Obfuscated UTF-8 scripts:
+        else if ((fp = fopen(curpath, "pscript.dat", "rb")) != NULL){
+            encrypt_mode = 1;
+            filename = "pscript.dat";
+
+            enc.setEncoding(Encoding::CODE_UTF8);
+            printf("pscript.dat detected; entering UTF-8 mode\n");
+        }
+			
         // Obfuscated SHIFT-JIS scripts:
         else if ((fp = fopen(curpath, "nscr_sec.dat", "rb")) != NULL){
             encrypt_mode = 2;
@@ -1695,15 +1704,6 @@ int ScriptHandler::readScript( DirPaths &path )
         else if ((fp = fopen(curpath, "nscript.dat", "rb")) != NULL){
             encrypt_mode = 1;
             filename = "nscript.dat";
-        }
-
-        // Obfuscated UTF-8 scripts:
-        else if ((fp = fopen(curpath, "pscript.dat", "rb")) != NULL){
-            encrypt_mode = 1;
-            filename = "pscript.dat";
-
-            enc.setEncoding(Encoding::CODE_UTF8);
-            printf("pscript.dat detected; entering UTF-8 mode\n");
         }
 
         if (fp != NULL) {
