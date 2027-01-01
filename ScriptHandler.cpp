@@ -2055,12 +2055,12 @@ bool ScriptHandler::findNumAlias( const char *str, int *value, bool checkOnly )
 {
     Alias *p_num_alias = root_num_alias.next;
     while( p_num_alias ){
-	if ( !strcmp( p_num_alias->alias, str ) ){
+        if ( !strcmp( p_num_alias->alias, str ) ){
             if (!checkOnly)
-	        *value = p_num_alias->num;
-	    return true;
-	}
-	p_num_alias = p_num_alias->next;
+                *value = p_num_alias->num;
+            return true;
+        }
+        p_num_alias = p_num_alias->next;
     }
     return false;
 }
@@ -2069,12 +2069,12 @@ bool ScriptHandler::findStrAlias( const char *str, char* buffer, bool checkOnly 
 {
     Alias *p_str_alias = root_str_alias.next;
     while( p_str_alias ){
-	if ( !strcmp( p_str_alias->alias, str ) ){
+        if ( !strcmp( p_str_alias->alias, str ) ){
             if (!checkOnly)
-	        strcpy( buffer, p_str_alias->str );
-	    return true;
-	}
-	p_str_alias = p_str_alias->next;
+                strcpy( buffer, p_str_alias->str );
+            return true;
+        }
+        p_str_alias = p_str_alias->next;
     }
     return false;
 }
