@@ -2029,6 +2029,11 @@ ScriptHandler::ArrayVariable *ScriptHandler::getRootArrayVariable(){
 
 void ScriptHandler::addNumAlias( const char *str, int no )
 {
+    if (findNumAlias(str, NULL, true)) {
+        snprintf(errbuf, MAX_ERRBUF_LEN,
+                 "Redefining number alias \"%s\" as %d - new value will be ignored!", str, no);
+        errorAndCont(errbuf);
+    }
     Alias *p_num_alias = new Alias( str, no );
     last_num_alias->next = p_num_alias;
     last_num_alias = last_num_alias->next;
@@ -2036,33 +2041,40 @@ void ScriptHandler::addNumAlias( const char *str, int no )
 
 void ScriptHandler::addStrAlias( const char *str1, const char *str2 )
 {
+    if (findStrAlias(str1, NULL, true)) {
+        snprintf(errbuf, MAX_ERRBUF_LEN,
+                 "Redefining string alias \"%s\" as \"%s\" - new value will be ignored!", str1, str2);
+        errorAndCont(errbuf);
+    }
     Alias *p_str_alias = new Alias( str1, str2 );
     last_str_alias->next = p_str_alias;
     last_str_alias = last_str_alias->next;
 }
 
-bool ScriptHandler::findNumAlias( const char *str, int *value )
+bool ScriptHandler::findNumAlias( const char *str, int *value, bool checkOnly )
 {
     Alias *p_num_alias = root_num_alias.next;
     while( p_num_alias ){
-	if ( !strcmp( p_num_alias->alias, str ) ){
-	    *value = p_num_alias->num;
-	    return true;
-	}
-	p_num_alias = p_num_alias->next;
+        if ( !strcmp( p_num_alias->alias, str ) ){
+            if (!checkOnly)
+                *value = p_num_alias->num;
+            return true;
+        }
+        p_num_alias = p_num_alias->next;
     }
     return false;
 }
 
-bool ScriptHandler::findStrAlias( const char *str, char* buffer )
+bool ScriptHandler::findStrAlias( const char *str, char* buffer, bool checkOnly )
 {
     Alias *p_str_alias = root_str_alias.next;
     while( p_str_alias ){
-	if ( !strcmp( p_str_alias->alias, str ) ){
-	    strcpy( buffer, p_str_alias->str );
-	    return true;
-	}
-	p_str_alias = p_str_alias->next;
+        if ( !strcmp( p_str_alias->alias, str ) ){
+            if (!checkOnly)
+                strcpy( buffer, p_str_alias->str );
+            return true;
+        }
+        p_str_alias = p_str_alias->next;
     }
     return false;
 }
