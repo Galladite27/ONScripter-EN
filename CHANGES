@@ -1,6 +1,12 @@
 2027-01-01
-  Add warnings when attempting to redefine an alias
+  Add warnings when attempting to redefine an alias.
   -Galladite
+
+  Fix and improve CI
+  -Playmer
+
+  Fix window-width scaling for proportional fonts.
+  -Thomas
 
 2026-01-25
   Implemented tablegosub command

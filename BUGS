@@ -90,14 +90,8 @@ DOCUMENTATION UPDATING LIST
 * This section contains changes which need to be made to the
   *NScripter API reference
 
-* Is kinsoku enabled in onsen's english mode?
-
 * ~ and ^ may (will) need updating in relation to onsen's and onani's
   UTF-8 integration
-
-* Enginereset didn't appear to be on the documentation page, was it
-  ever added or does my website just need updating? (Galladite)
-  Is this still bugged?
 
 * Add splitonce command (also check if code is fixed lol)
 
@@ -105,15 +99,10 @@ DOCUMENTATION UPDATING LIST
 
 * Add strpxlen command
 
-* Add notes for CSV commands & update to mention onsen support with
-  version number (once released)
-  \--> Add csvdelete command
-
-* Add tablegosub command
-
 
 TODO LIST
 
+* Kinsoku command needs adding
 * Quickly check if splitCommand and splitonceCommand need to use script_h.enc.getBytes()
   \--> Update: they do. This needs fixing.
 * Quickly check if enginereset breaks when used in define block
