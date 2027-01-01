@@ -2031,7 +2031,7 @@ void ScriptHandler::addNumAlias( const char *str, int no )
 {
     if (findNumAlias(str, NULL, true)) {
         snprintf(errbuf, MAX_ERRBUF_LEN,
-                 "Redefining number alias %s - new value will be ignored!", str);
+                 "Redefining number alias \"%s\" as %d - new value will be ignored!", str, no);
         errorAndCont(errbuf);
     }
     Alias *p_num_alias = new Alias( str, no );
@@ -2043,7 +2043,7 @@ void ScriptHandler::addStrAlias( const char *str1, const char *str2 )
 {
     if (findStrAlias(str1, NULL, true)) {
         snprintf(errbuf, MAX_ERRBUF_LEN,
-                 "Redefining string alias %s - new value will be ignored!", str1);
+                 "Redefining string alias \"%s\" as \"%s\" - new value will be ignored!", str1, str2);
         errorAndCont(errbuf);
     }
     Alias *p_str_alias = new Alias( str1, str2 );
