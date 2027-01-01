@@ -1,3 +1,7 @@
+2027-01-01
+  Add warnings when attempting to redefine an alias
+  -Galladite
+
 2026-01-25
   Implemented tablegosub command
   -Galladite

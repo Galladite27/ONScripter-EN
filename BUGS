@@ -49,9 +49,6 @@ BUGS OR MISFEATURES
 
 * enginereset causes audio to fail until game is hard reset?
 
-* Engine doesn't give warning when you try to assign to the same alias
-  multiple times - currently silently maintains initial value
-
 * There was a Sekai Project employee who commented on PONscripter,
   saying something to the effect of "the entire design of this
   interpreter is arguably a bug." I'm starting to think that about the
