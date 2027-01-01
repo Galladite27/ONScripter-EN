@@ -375,7 +375,7 @@ void ONScripterLabel::drawChar( char* text, Fontinfo *info, bool flush_flag,
             info->advanceCharInHankaku(1);
     } else {
         // OYABB :D
-        info->advanceCharInHankaku(strpxlen(out_text, info));
+        info->advanceCharInHankaku((int)(strpxlen(out_text, info) + 0.5f));
     }
 
     if ( lookback_flag ){
@@ -1063,7 +1063,7 @@ bool ONScripterLabel::processText()
             }
 
             if (sentence_font.ttf_font == NULL) sentence_font.openFont(font_file, screen_ratio1, screen_ratio2);
-            spacing = strpxlen(out_text, &sentence_font);
+            spacing = (int)(strpxlen(out_text, &sentence_font) + 0.5f);
         }
 
         if (sentence_font.isEndOfLine(spacing)) {
@@ -1102,7 +1102,7 @@ bool ONScripterLabel::processText()
                             out_text[i] = script_h.getStringBuffer()[string_buffer_offset + i];
                             out_text[i+1] = '\0';
                         }
-                        tmp = strpxlen(out_text, &sentence_font);
+                        tmp = (int)(strpxlen(out_text, &sentence_font) + 0.5f);
                     }
 
                     else
@@ -1851,7 +1851,7 @@ int ONScripterLabel::findNextBreak(int offset, int &len)
                 }
                 //if (debug_msg) printf("Checking char: %x-%x-%x-%x [%s]\n", check_text[0], check_text[1], check_text[2], check_text[3], check_text);
                 //if (debug_msg) printf("\tAdded length: %f\n", strpxlen(check_text, &sentence_font));
-                len += strpxlen(check_text, &sentence_font);
+                len += (int)(strpxlen(check_text, &sentence_font) + 0.5f);
                 //if (debug_msg) printf("\tLen: %d\n", len);
                 //if (debug_msg) printf("\tAdvancing to next character (%d of %d) by %d bytes\n", i+1, toCheck, n);
             }
@@ -2158,7 +2158,13 @@ float ONScripterLabel::strpxlen(const char *buf, Fontinfo *fi)
         TTF_GlyphMetrics((TTF_Font*)fi->ttf_font, unicode,
                          &minx, &maxx, &miny, &maxy, &advanced_int);
 
-        advanced = (float) advanced_int;
+        // TTF_OpenFont scales the font by screen_ratio1/screen_ratio2, so
+        // TTF_GlyphMetrics returns device pixels; convert back to logical
+        // script pixels to match Fontinfo coordinates and ExpandPos().
+        if (screen_ratio1 > 0)
+            advanced = (float) advanced_int * (float) screen_ratio2 / (float) screen_ratio1;
+        else
+            advanced = (float) advanced_int;
 
         //if(!english_mode || (fi->style_bold && !fi->style_italics && faux_bold) || (!fi->style_bold && fi->style_italics && faux_italics) || (fi->style_bold && fi->style_italics && faux_bolditalics))
         if( 0 )
