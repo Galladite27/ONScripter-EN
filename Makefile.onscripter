@@ -153,7 +153,7 @@ pdistclean: pclean ptoolsdistclean
 	-$(RM) $(TARGET_EXE)$(EXESUFFIX) onscripter-en$(EXESUFFIX)
 
 ptoolsclean: $(TOOL_EXTRA_CLEAN)
-	-$(RM) $(TDIR)*$(OBJSUFFIX)
+	-$(RM) $(TOBJDIR)*$(OBJSUFFIX)
 
 ptoolsdistclean: ptoolsclean
 	-$(RM) $(TOOLS)
