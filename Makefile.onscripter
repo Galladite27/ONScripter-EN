@@ -41,6 +41,12 @@ GUI_OBJS = \
 	$(OBJDIR)ShiftJISData$(OBJSUFFIX)
 DECODER_OBJS = $(OBJDIR)DirectReader$(OBJSUFFIX) $(OBJDIR)SarReader$(OBJSUFFIX)	\
                $(OBJDIR)NsaReader$(OBJSUFFIX)
+
+# NOTE this feels brittle, but probably works fine for our intended targets
+ifeq ($(findstring DWIN32,$(DEFS))$(findstring DMACOSX,$(DEFS)),)
+OTHER_OBJS += $(OBJDIR)X11_messagebox$(OBJSUFFIX)
+endif
+
 ONSCRIPTER_OBJS = $(OBJDIR)onscripter$(OBJSUFFIX) $(DECODER_OBJS)		\
                   $(OBJDIR)ScriptHandler$(OBJSUFFIX) $(OBJDIR)ScriptParser$(OBJSUFFIX)	\
                   $(OBJDIR)ScriptParser_command$(OBJSUFFIX) $(GUI_OBJS)		\
