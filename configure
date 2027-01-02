@@ -1245,10 +1245,6 @@ OTHER_OBJS =
 RC_HDRS =
 _EOF
 
-if [ x$POSIX != x ]; then
-    OTHER_OBJS="X11_messagebox\$(OBJSUFFIX)"
-fi
-
 if [ "$SYS" != "MinGW" ] && [ "$SYS" != "MacOSX" ]; then
 cat >> Makefile <<_EOF
 
